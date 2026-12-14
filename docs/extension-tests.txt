@@ -1,0 +1,39 @@
+test_delayed_scores (test_guard.Delay.test_delayed_scores) ... ok
+test_abstain (test_runtime.Runtime.test_abstain) ... ok
+test_all_exported_cases (test_runtime.Runtime.test_all_exported_cases) ... ok
+test_api (test_runtime.Runtime.test_api) ... ok
+test_assets (test_runtime.Runtime.test_assets) ... ok
+test_bad_input (test_runtime.Runtime.test_bad_input) ... ok
+test_constraints (test_runtime.Runtime.test_constraints) ... ok
+test_health (test_runtime.Runtime.test_health) ... ok
+test_paths (test_runtime.Runtime.test_paths) ... ok
+test_rate_limit (test_runtime.Runtime.test_rate_limit) ... ok
+test_calibration_and_selection (test_science.Science.test_calibration_and_selection) ... ok
+test_counts_and_gaps (test_science.Science.test_counts_and_gaps) ... ok
+test_disjoint (test_science.Science.test_disjoint) ... ok
+test_forest_export (test_science.Science.test_forest_export) ... ok
+test_no_future (test_science.Science.test_no_future) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.224s
+
+OK
+5568 browser-equation comparisons passed at 1e-10 C tolerance. Missing-input and simulated heat tests passed.
+Python 3.12.16
+test_abstain (test_runtime.Runtime.test_abstain) ... ok
+test_all_exported_cases (test_runtime.Runtime.test_all_exported_cases) ... ok
+test_api (test_runtime.Runtime.test_api) ... ok
+test_assets (test_runtime.Runtime.test_assets) ... ok
+test_bad_input (test_runtime.Runtime.test_bad_input) ... ok
+test_constraints (test_runtime.Runtime.test_constraints) ... ok
+test_health (test_runtime.Runtime.test_health) ... ok
+test_paths (test_runtime.Runtime.test_paths) ... ok
+test_rate_limit (test_runtime.Runtime.test_rate_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.062s
+
+OK
+3.12.16 x86_64 1916 bytes for model.json
+Median time per stdlib prediction, 7 runs of 10000, microseconds: 9.6
+Six sensor experiments match Python.

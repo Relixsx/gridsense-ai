@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 204" fill="none" stroke="#bcd6ff" stroke-width="1.05" stroke-linejoin="round">
+<defs>
+<pattern id="grid" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 0L24 14M24 0L0 14" stroke="#9dbdec" opacity=".15" stroke-width=".65"/></pattern>
+<linearGradient id="s"><stop stop-color="#2f5fa7"/><stop offset="1" stop-color="#193361"/></linearGradient>
+<g id="b"><path d="M-7 0v-3l4-5v-32h6v32l4 5v3q-7 4-14 0" fill="#0c1836"/><path d="M-6-7q6 3 12 0M-6-11q6 3 12 0M-6-15q6 3 12 0M-6-19q6 3 12 0M-6-23q6 3 12 0M-6-27q6 3 12 0M-6-31q6 3 12 0" stroke-width="2"/><path d="M0-40v-5" stroke="#ff6836" stroke-width="3"/></g>
+<g id="fin"><path d="M0 0l14 5v48l-14-5z" fill="#193361"/><path d="M11 5v47" stroke="#9dbdec"/></g>
+<g id="set"><use href="#fin"/><use href="#fin" x="-5" y="2"/><use href="#fin" x="-10" y="4"/><use href="#fin" x="-15" y="6"/><use href="#fin" x="-20" y="8"/><use href="#fin" x="-25" y="10"/></g>
+</defs>
+<path d="M0 0h340v204H0z" fill="url(#grid)" stroke="none"/>
+<path d="M34 145l150-60 128 48-150 62z" fill="#0c1836" stroke-dasharray="4 4" opacity=".65"/>
+<path d="M65 134l112 41 102-41v8l-102 41-112-41z" fill="#0c1836"/>
+<path d="M70 74l107 38v61L70 135zM177 112l97-39v61l-97 39z" fill="url(#s)"/>
+<path d="M63 72l100-40 118 39-104 42z" fill="#2f5fa7"/><path d="M63 72v6l114 41 104-42v-6l-104 42z" fill="#193361"/>
+<path d="M78 71l86-34 101 34-88 35z" stroke="#9dbdec"/>
+<use href="#set" x="266" y="85"/><use href="#set" x="234" y="98"/><use href="#set" x="202" y="111"/>
+<path d="M80 91v44m7-42v44m9-41v44m9-41v44m9-41v44m9-41v44m9-41v44m9-41v44m9-41v44m9-41v44"/>
+<path d="M98 105l27 10v26l-27-10z" fill="#193361"/><path d="M112 114l-5 7 5 2-2 7 7-8-6-2z" fill="#ff6836" stroke="#ff6836"/>
+<path d="M83 73V48m48 7V28" stroke-width="4"/>
+<path d="M78 32l55-22c14-5 24 22 12 27L89 59" fill="url(#s)"/><ellipse cx="84" cy="46" rx="10" ry="14" transform="rotate(-21 84 46)" fill="#2f5fa7"/>
+<path d="M95 26q16 3 12 25m16-36q16 3 12 25"/>
+<use href="#b" x="176" y="54"/><use href="#b" x="209" y="65"/><use href="#b" x="242" y="76"/>
+<g transform="translate(115 75) scale(.63)"><use href="#b"/><use href="#b" x="48" y="16"/><use href="#b" x="96" y="32"/></g>
+<g stroke="#ff6836"><path d="M76 113H29l-13 13m234-52 24-24h44" stroke-dasharray="3 3"/><circle cx="76" cy="113" r="3" fill="#ff6836"/><circle cx="250" cy="74" r="3" fill="#ff6836"/></g></svg>

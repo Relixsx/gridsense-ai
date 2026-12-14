@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GridSense AI • Transformer research</title>
+    <meta
+      name="description"
+      content="Replay measured transformer temperatures and compare six-hour forecasts on a 40 MVA transformer in Norway."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="engine.js" defer></script>
+    <script src="app.js" defer></script>
+    <script defer src="check.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <a class="brand" href="#replay"
+          ><svg
+            width="36"
+            height="36"
+            viewBox="0 0 36 36"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              stroke="#ff6836"
+              stroke-width="2.6"
+              d="M18 2 32 10v16l-14 8-14-8V10Z"
+            />
+            <path
+              stroke="#ff6836"
+              stroke-width="2.6"
+              d="M1 18h10l4-7 5 14 4-7h11"
+            /></svg
+          >GridSense <span>AI</span></a
+        >
+        <nav>
+          <a href="#replay">Forecast replay</a
+          ><a href="#benchmark">Benchmarks</a><a href="#lab">Thermal lab</a
+          ><a href="#research">Research</a>
+        </nav>
+        <a class="report" href="GridSense_Report.pdf"
+          ><svg
+            width="17"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M3 1h8l4 4v12H3zM10 1v5h5M6 9h6M6 12h5" /></svg
+          >Report</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="loading" role="status">
+        Loading measured transformer readings…
+      </div>
+      <section id="replay" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">
+              TRANSFORMER MONITORING &nbsp; / &nbsp; HISTORICAL DATA
+            </div>
+            <h1>Top-oil temperature</h1>
+            <p>
+              See how closely a six-hour forecast tracks the measured
+              temperature.
+            </p>
+          </div>
+          <div class="controls">
+            <label
+              >Forecast model<select id="model">
+                <option>Trend ridge</option>
+                <option>Thermal ridge</option>
+                <option>Raw ridge</option>
+                <option>Heat balance</option>
+              </select></label
+            >
+            <label
+              >Sensor input<select id="sensor">
+                <option value="0">Original readings</option>
+                <option value="2">Oil bias +2 °C</option>
+                <option value="scale">Current +20%</option>
+                <option value="missing">Missing current</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div class="grid">
+          <article class="plot">
+            <div class="row">
+              <h2>Forecast vs measured</h2>
+              <div class="switch">
+                <button id="short">24 h</button
+                ><button id="long" class="active">48 h</button>
+              </div>
+            </div>
+            <div id="metrics" class="metrics" aria-live="polite"></div>
+            <div id="chart" class="chart"></div>
+            <div class="legend">
+              <span>Measured</span><span>6 h forecast</span
+              ><span>90% target interval</span>
+            </div>
+            <div class="scrub">
+              <button id="play" aria-label="Play replay">▶</button
+              ><input
+                aria-label="Forecast target time"
+                id="position"
+                type="range"
+                min="0"
+                value="200"
+              /><output id="when"></output>
+            </div>
+          </article>
+          <article class="unit">
+            <div class="eyebrow">MONITORED ASSET</div>
+            <h2>40 MVA transformer</h2>
+            <div class="note">Southern Norway &nbsp; / &nbsp; ONAN cooling</div>
+            <img
+              src="transformer.svg"
+              alt="Illustrative oil-filled transformer with cooling fins and bushings"
+            />
+            <div id="origin"></div>
+            <div id="readings"></div>
+          </article>
+        </div>
+        <div class="grid lower">
+          <article>
+            <div class="row">
+              <h2>What shaped the forecast?</h2>
+              <button class="plain" id="export">Export JSON</button>
+            </div>
+            <p id="equation"></p>
+            <div id="bars"></div>
+            <p class="note">
+              Each term adds to the latest oil reading. Correlated terms can
+              offset one another. Their values do not establish cause.
+            </p>
+          </article>
+          <article>
+            <h2>Review a case</h2>
+            <p id="review"></p>
+            <div class="actions">
+              <button id="miss">Largest trend error</button
+              ><button id="next">Next interval miss</button>
+            </div>
+            <p class="note">
+              A miss means the reading fell outside the forecast band. Faults
+              were never labelled. Check sensor quality and operating history
+              before interpreting a deviation.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="benchmark" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">
+              CHRONOLOGICAL EVALUATION &nbsp; / &nbsp; 2024
+            </div>
+            <h1>Which model held up?</h1>
+            <p>
+              September favoured trend ridge. The heat-balance model had the
+              lowest error in the final two months.
+            </p>
+          </div>
+        </div>
+        <article class="sliders" style="margin-bottom: 20px">
+          <h2>Can a second sensor catch a biased reading?</h2>
+          <p>
+            Simulate a constant offset on the top-oil sensor. If its reading
+            differs from a bottom-oil estimate by more than 1.69 °C, this
+            experiment substitutes the estimate in the heat model. Try the same
+            offset on both sensors.
+          </p>
+          <label
+            >Artificial offset <output id="amount"></output
+            ><input
+              id="offset"
+              type="range"
+              min="-3"
+              max="3"
+              step="0.1"
+              value="2"
+          /></label>
+          <label
+            ><input type="checkbox" id="both" /> Apply the offset to both oil
+            sensors</label
+          >
+          <p id="guardResults" aria-live="polite">
+            Calculating forecast errors…
+          </p>
+          <p class="note">
+            Exploratory replay on measured data with unchanged targets. A
+            disagreement could also reflect real heating. This test never
+            changes the original readings or the main forecast.
+          </p>
+        </article>
+        <div class="grid">
+          <article>
+            <h2>Mean absolute error</h2>
+            <p>
+              Lower is better. Each row uses the same forecast origins within a
+              split.
+            </p>
+            <div id="comparison"></div>
+            <p class="note">
+              The test uses 1,392 hourly forecasts. The heat model’s good result
+              is a retrospective finding.
+            </p>
+          </article>
+          <article>
+            <h2>Interval coverage</h2>
+            <div class="heroNum" id="coverage"></div>
+            <p id="coverageNote"></p>
+            <div id="monthly"></div>
+            <p class="note">
+              Overlapping hours and changing seasons weaken the assumptions
+              behind the nominal 90% interval.
+            </p>
+          </article>
+        </div>
+        <article>
+          <h2>Sensor stress tests</h2>
+          <p>
+            Only inputs were perturbed. The target remains the original reading.
+            The model withholds forecasts outside the training range.
+          </p>
+          <div id="stress"></div>
+        </article>
+        <article>
+          <h2>Does time of year matter?</h2>
+          <p>
+            Exploratory rolling evaluations trained on January through the
+            preceding month. Each cell shows MAE in °C. Teal marks the lowest
+            error in each month.
+          </p>
+          <div id="roll"></div>
+        </article>
+      </section>
+      <section id="lab" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">
+              SIMULATION &nbsp; / &nbsp; EDUCATIONAL MODEL
+            </div>
+            <h1>Heat and cooling</h1>
+            <p>
+              Change a load step and watch the oil approach its new equilibrium
+              over 24 hours.
+            </p>
+          </div>
+        </div>
+        <div class="grid">
+          <article>
+            <h2>Simulated top oil</h2>
+            <div class="metrics" id="simMetrics"></div>
+            <div class="chart" id="simChart"></div>
+            <p class="note">
+              All runs start at 50 °C. The model assumes constant ambient
+              temperature, loading and cooling after the step.
+            </p>
+          </article>
+          <article class="sliders">
+            <h2>Step conditions</h2>
+            <label
+              >Relative load <output id="kOut"></output
+              ><input
+                type="range"
+                id="k"
+                min="20"
+                max="140"
+                value="105" /></label
+            ><label
+              >Ambient temperature <output id="aOut"></output
+              ><input type="range" id="a" min="0" max="40" value="25" /></label
+            ><label
+              >Relative cooling <output id="cOut"></output
+              ><input
+                type="range"
+                id="c"
+                min="50"
+                max="150"
+                value="100" /></label
+            ><button id="reset">Reset conditions</button>
+          </article>
+        </div>
+        <article>
+          <h2>Why the curve bends</h2>
+          <p>
+            As oil warms, it sheds more heat to the air. This one-body model
+            assumes a fixed loss plus a winding loss proportional to squared
+            relative load K. Cooling factor c changes both the equilibrium and
+            the time constant.
+          </p>
+          <p class="formula">
+            T∞ = A + (6 + 24K²) / c &nbsp; &nbsp; T(h) = T∞ + (50 − T∞) exp(−hc
+            / 4)
+          </p>
+          <p>
+            The constants are illustrative. This independent simulation has no
+            fitted link to the Norwegian asset and provides no operating limits.
+          </p>
+        </article>
+      </section>
+      <section id="research" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">METHODS &nbsp; / &nbsp; GRIDSENSE AI</div>
+            <h1>Research notes</h1>
+            <p>
+              Does adding a thermal model improve a six-hour forecast under
+              seasonal change?
+            </p>
+          </div>
+        </div>
+        <div class="grid">
+          <article>
+            <h2>One transformer, one year</h2>
+            <p>
+              Håvard Bærug, Inge Madshaven and Camilla Espedal published hourly
+              measurements from a 40 MVA transformer with natural oil and air
+              circulation. Two gaps account for 192 missing hours. No forecast
+              crosses either gap.
+            </p>
+            <p>
+              GridSense uses measured top oil, ambient temperature and current.
+              Only the first seven hours of each complete 13-hour window inform
+              a prediction. The last reading supplies the outcome.
+            </p>
+            <div id="splits"></div>
+            <p>
+              Measured ranges across the year were 3.83–38.86 °C for top oil,
+              −19.58–25.97 °C for ambient air and 8.41–75.10 A for current.
+            </p>
+            <p>
+              These data cannot establish fault type, failure risk, remaining
+              life or transfer to other climates.
+            </p>
+          </article>
+          <article>
+            <h2>Reproduce this study</h2>
+            <div class="links">
+              <a href="GridSense_Report.pdf">Technical report (PDF)</a
+              ><a href="https://doi.org/10.5281/zenodo.17223516"
+                >Original dataset</a
+              ><a href="https://doi.org/10.1109/TPWRD.2026.3706135"
+                >Companion paper</a
+              ><a href="model.json" download>Download fitted coefficients</a
+              ><a href="results.json" download>Download evaluation results</a
+              ><a href="GridSense_Code.zip" download>Download research code</a>
+            </div>
+          </article>
+        </div>
+        <article>
+          <h2>What the prototype can show</h2>
+          <p>
+            Trend ridge was chosen using September validation. The replay runs
+            the fitted equations in your browser and compares each prediction
+            with a later measurement. October errors determine the fixed
+            interval width. The model abstains if any required input is absent
+            or outside its training range. An in-range input can still be
+            unreliable.
+          </p>
+          <p>
+            Project direction by
+            <a href="https://relixsx.com/">Lateef Oluwatobi Olatunji</a>.
+            AI-assisted research, implementation and evaluation. No utility
+            affiliation or operational data connection.
+          </p>
+        </article>
+      </section>
+    </main>
+    <footer class="wrap">
+      Research prototype for human review only. No live connection, certified
+      diagnosis or protection function.<br />Measured data adapted from
+      <a href="https://doi.org/10.5281/zenodo.17223516"
+        >Bærug, Madshaven &amp; Espedal</a
+      >
+      © 2025 SINTEF Energi AS ·
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    </footer>
+  </body>
+</html>

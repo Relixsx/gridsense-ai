@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.zip
+.DS_Store
+!dist/GridSense_Code.zip

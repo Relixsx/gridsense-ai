@@ -1,0 +1,7 @@
+# Security and scope
+
+Research use only. Never send live infrastructure data or connect this prototype to device controls. No accounts, session storage, uploads, embedded credentials, pickle or remote model fetch at runtime. The public static replay executes locally on public measurements. The optional WSGI app accepts one bounded JSON history and uses a trusted packaged JSON model. Keep dist immutable and public-only. The server exposes files directly in that directory, never the repository root.
+
+Request body 1–2,048 bytes. Inference uses a fixed number of arithmetic operations without loops controlled by arbitrary inputs. The 180 requests per minute limit is shared within each Passenger process, resets on restart and is not a distributed quota. Configure TLS, request/read timeouts, per-client limits, worker timeouts and log rotation at the host. An application length check cannot prevent a slow upload at the network edge. Keep debug disabled and logs outside the document root. No dynamic HTML accepts user strings. Browser download content and model files should be treated as untrusted if obtained outside the release.
+
+Runtime is Python standard library plus browser-native JS. Training pins are for offline reproduction and should be audited before updating. The release underwent functional input tests, not a penetration test or independent security audit. Keep Python and the hosting layer patched. Report issues privately via the owner’s portfolio contact channel with a minimal synthetic reproduction. Do not post operational data or credentials.
